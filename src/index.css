@@ -1,0 +1,259 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: none;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  background-color: #fafaf8;
+}
+
+.header-section {
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  box-shadow:
+    0px 1px 3px 0px rgba(0, 0, 0, 0.1),
+    0px 1px 2px 0px rgba(0, 0, 0, 0.06);
+}
+
+.header-icon {
+  width: 50px;
+}
+
+.header-title {
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+main {
+  padding: 30px 30px 10px;
+}
+
+.add-ingredient-form {
+  display: flex;
+  justify-content: center;
+  /* align-items: center; */
+  gap: 12px;
+  height: 38px;
+}
+
+.add-ingredient-form input {
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  padding: 9px 13px;
+  box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  flex-grow: 1;
+  min-width: 150px;
+  max-width: 500px;
+}
+
+.add-ingredient-form button {
+  font-family: Inter, sans-serif;
+  border-radius: 6px;
+  border: none;
+  background-color: #141413;
+  color: #fafaf8;
+  width: 180px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.add-ingredient-form > button::before {
+  content: "+";
+  margin-right: 5px;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 700px;
+  margin: 30px auto;
+}
+
+#starting-text-container {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+}
+
+#starting-text {
+  margin-top: 30px;
+  
+}
+
+ul.ingredients-list {
+  margin: 20px 0 48px 0;
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 480px;
+}
+
+ul.ingredients-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #475467;
+  line-height: 28px;
+  background: #f8f9fb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  text-transform: capitalize;
+  font-weight: bold;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+ul.ingredients-list > li:hover {
+  background: #f0f1f5;
+  border-color: #d7d9e0;
+}
+.ingredient-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.remove-ingredient-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 5px;
+  border: 1px solid #d4d4d6;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  color: #4b4b4d;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.remove-ingredient-btn:hover {
+  background: #2c2c2e;
+  border-color: #2c2c2e;
+  color: #ffffff;
+}
+
+.remove-ingredient-btn:active {
+  transform: scale(0.92);
+}
+
+.get-recipe-container {
+  border-radius: 8px;
+  background: #f0efeb;
+  padding: 20px 28px;
+}
+
+.get-recipe-container h3 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.get-recipe-container p {
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 20px;
+  margin: 20px 0;
+}
+
+.get-recipe-container button {
+  border: none;
+  border-radius: 6px;
+  background: #d17557;
+  box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  color: #fafaf8;
+  padding: 9px 17px;
+  font-family: Inter, sans-serif;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.suggested-recipe * + * {
+  margin-top: 20px;
+}
+
+.suggested-recipe-container {
+  color: #475467;
+  line-height: 28px;
+  font-size: 1.125rem;
+  font-weight: 400;
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .header-section {
+    height: 75px;
+    gap: 5px;
+  }
+
+  .header-icon {
+    width: 40px;
+  }
+
+  .header-title {
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+
+  .suggested-recipe-container {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 450px) {
+  main {
+    padding: 30px 5px 10px;
+  }
+
+  .add-ingredient-form {
+    gap: 5px;
+  }
+  .add-ingredient-form input {
+    min-width: 50px;
+  }
+  section {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 290px) {
+  .add-ingredient-form button {
+    font-size: 0.7rem;
+    width: 180px;
+  }
+  .add-ingredient-form > button::before {
+    content: "";
+    margin-right: 0px;
+  }
+  .get-recipe-container {
+    padding: 20px 10px;
+  }
+
+  .suggested-recipe * + * {
+    margin-top: 10px;
+  }
+
+  .suggested-recipe-container {
+    font-size: 0.8rem;
+  }
+}
