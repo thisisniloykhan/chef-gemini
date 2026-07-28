@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
-import WelcomeCard from "./WelcomeCard";
+import IntroText from "./IntroText";
 import GeminiRecipe from "./GeminiRecipe";
 import IngredientsList from "./IngredientsList";
-import { getRecipeFromChefGemini } from "../ai";
-import useRecipeRateLimit from "../hooks/useRecipeRateLimit";
+import { getRecipeFromChefGemini } from "../../ai";
+import useRecipeRateLimit from "../../hooks/useRecipeRateLimit";
+
 
 export default function MainContent() {
   const [ingredients, setIngredients] = useState([]);
@@ -90,7 +91,7 @@ export default function MainContent() {
           dailyResetAt={dailyResetAt}
         />
       ) : (
-        <WelcomeCard />
+        <IntroText />
       )}
 
       {recipe ? <GeminiRecipe recipe={recipe} /> : undefined}
