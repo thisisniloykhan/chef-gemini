@@ -88,22 +88,29 @@ section {
 
 #starting-text {
   margin-top: 30px;
-  
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 ul.ingredients-list {
+  width: 100%;
   margin: 20px 0 48px 0;
   list-style: none;
   padding: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
-  max-width: 480px;
 }
 
 ul.ingredients-list > li {
   display: flex;
   align-items: center;
+  width: 100%;
   justify-content: space-between;
   color: #475467;
   line-height: 28px;
@@ -124,9 +131,10 @@ ul.ingredients-list > li:hover {
   border-color: #d7d9e0;
 }
 .ingredient-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* overflow: hidden;
+  text-overflow: ellipsis; */
+  white-space: normal;
+  overflow-wrap: break-word;
   min-width: 0;
 }
 .remove-ingredient-btn {
@@ -176,7 +184,8 @@ ul.ingredients-list > li:hover {
   margin: 20px 0;
 }
 
-.get-recipe-container button {
+.get-recipe-container button,
+.clear-ingredients-btn {
   border: none;
   border-radius: 6px;
   background: #d17557;
@@ -233,6 +242,14 @@ ul.ingredients-list > li:hover {
   }
   section {
     padding: 0 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .list-header {
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
   }
 }
 

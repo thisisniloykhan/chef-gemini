@@ -18,9 +18,9 @@ export default function IngredientsList(props) {
     buttonLabel = "Generating...";
   }
 
-  const ingredientsElement = props.ingredients.map((ingredient, index) => {
+  const ingredientsElement = props.ingredients.map((ingredient) => {
     return (
-      <li key={index}>
+      <li key={ingredient}>
         <span className="ingredient-text">{ingredient}</span>
         <button
           onClick={() => props.removeIngredient(ingredient)}
@@ -36,18 +36,31 @@ export default function IngredientsList(props) {
   return (
     <section>
       <div className="list-container">
-        <h2>Ingredients on hand:</h2>
-        <ul
-          className="ingredients-list"
-          aria-live="polite"
-          aria-label="Ingredients list"
-        >
-          {ingredientsElement}
-        </ul>
+        <div className="list-header">
+          <h2>Ingredients on hand:</h2>
+          {props.ingredients.length > 0 && (
+            <button
+              onClick={props.clearIngredients}
+              aria-label="Clear all ingredients"
+              className="clear-ingredients-btn"
+            >
+              <Trash2 size={14} strokeWidth={2.5} /> Clear all
+            </button>
+          )}
+        </div>
+        <div className="ingredients-list-container">
+          <ul
+            className="ingredients-list"
+            aria-live="polite"
+            aria-label="Ingredients list"
+          >
+            {ingredientsElement}
+          </ul>
+        </div>
       </div>
 
       {props.ingredients.length > 3 ? (
-        <div className="get-recipe-container">
+        <div className="get-recipe-container" ref={props.recipeSection}>
           <h3>Ready for a recipe?</h3>
           <p>Generate a recipe from your list of ingredients.</p>
           <button
@@ -59,7 +72,9 @@ export default function IngredientsList(props) {
             {buttonLabel}
           </button>
         </div>
-      ): <h2>Add at least 4 ingredients to get a recipe...</h2>}
+      ) : (
+        <h2>Add at least 4 ingredients to get recipe(s)...</h2>
+      )}
     </section>
   );
 }
