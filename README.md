@@ -2,7 +2,7 @@
 
 An AI-powered recipe generator that turns the ingredients you have on hand into practical recipe ideas using Google Gemini.
 
-**[Try Chef Gemini](https://chef-gemini-v1.netlify.app/)**
+**[Try Chef Gemini](https://chef-gemini-v2.netlify.app/)**
 
 Chef Gemini began as a course project called **Chef Claude**. I extended the original project by adapting it to Google Gemini, moving the Gemini API request into a dedicated Netlify Function, and developing a custom system prompt to handle a wider range of ingredient combinations and edge cases.
 
@@ -140,4 +140,4 @@ Chef Gemini is an extension of a course project originally named **Chef Claude**
 
 ---
 
-**Live Demo:** [Chef Gemini](https://chef-gemini-v1.netlify.app/)
+**Live Demo:** [Chef Gemini](https://chef-gemini-v2.netlify.app/)
